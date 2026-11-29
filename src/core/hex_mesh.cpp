@@ -78,9 +78,6 @@ void HexMesh::_bind_methods() {
   ClassDB::bind_method(D_METHOD("get_diameter"), &HexMesh::get_diameter);
   ClassDB::bind_method(D_METHOD("set_diameter", "p_diameter"), &HexMesh::set_diameter);
   ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "diameter"), "set_diameter", "get_diameter");
-
-  // Interface
-  ClassDB::bind_method(D_METHOD("get_id"), &HexMesh::get_id);
 }
 
 void HexMesh::add_frame() {
