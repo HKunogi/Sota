@@ -13,6 +13,8 @@ void SotaMesh::init() {
 }
 
 void SotaMesh::_bind_methods() {
+  ClassDB::bind_method(D_METHOD("get_id"), &SotaMesh::get_id);
+
   ClassDB::bind_method(D_METHOD("get_divisions"), &SotaMesh::get_divisions);
   ClassDB::bind_method(D_METHOD("set_divisions", "p_divisions"), &SotaMesh::set_divisions);
   ADD_PROPERTY(PropertyInfo(Variant::INT, "divisions"), "set_divisions", "get_divisions");
