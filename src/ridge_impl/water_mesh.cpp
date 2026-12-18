@@ -71,7 +71,10 @@ void WaterMesh::submerge_interior_edges(float diameter, float submerged_height) 
   const float shore_width = diameter / 16.0f;
   const float shore_tolerance = diameter * 0.00001f;
   auto vertices = _mesh->get_vertices();
-  for (auto& vertex : vertices) {
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int i = 0; i < count; ++i) {
+    Vector3& vertex = ptr[i];
     const auto height = radial ? vertex.length() : vertex.y;
     if (height <= submerged_height) {
       continue;

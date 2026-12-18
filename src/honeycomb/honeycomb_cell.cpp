@@ -75,7 +75,10 @@ void HoneycombCell::calculate_heights(float bottom_offset) {
   float distance_to_border;
   unsigned int coeffs_size = coeffs.size();
   auto vertices = _hex_mesh->get_vertices();
-  for (auto& v : vertices) {
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int idx = 0; idx < count; ++idx) {
+    Vector3& v = ptr[idx];
     distance_to_border = std::numeric_limits<float>::max();
     for (unsigned int i = 0; i < coeffs_size; ++i) {
       distance_to_border = std::min(distance_to_border, std::abs(coeffs[i][0] * (v.x - center.x) +

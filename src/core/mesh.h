@@ -164,11 +164,16 @@ class SotaMesh : public PrimitiveMesh {
   }
 
   void add_faces(float offset) {
-    for (auto& v : vertices_) {
-      if (_orientation == Orientation::Polyhedron) {
-        v += v.normalized() * offset;
-      } else if (_orientation == Orientation::Plane) {
-        v += _base_ngon->normal() * offset;
+    Vector3* ptr = vertices_.ptrw();
+    const int count = vertices_.size();
+    if (_orientation == Orientation::Polyhedron) {
+      for (int i = 0; i < count; ++i) {
+        ptr[i] += ptr[i].normalized() * offset;
+      }
+    } else if (_orientation == Orientation::Plane) {
+      const Vector3 normal_offset = _base_ngon->normal() * offset;
+      for (int i = 0; i < count; ++i) {
+        ptr[i] += normal_offset;
       }
     }
 

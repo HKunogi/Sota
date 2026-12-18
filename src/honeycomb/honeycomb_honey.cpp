@@ -78,8 +78,10 @@ bool HoneycombHoney::is_empty() const { return _level == 0; }
 void HoneycombHoney::clear() {
   _level = 0;
   auto vertices = _hex_mesh->get_vertices();
-  for (auto& v : vertices) {
-    v.y = _min_offset;
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int i = 0; i < count; ++i) {
+    ptr[i].y = _min_offset;
   }
   _hex_mesh->set_vertices(vertices);
   _hex_mesh->calculate_normals();
@@ -90,7 +92,10 @@ int HoneycombHoney::get_level() const { return _level; }
 
 void HoneycombHoney::calculate_initial_heights() {
   auto vertices = _hex_mesh->get_vertices();
-  for (auto& v : vertices) {
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int i = 0; i < count; ++i) {
+    Vector3& v = ptr[i];
     float n = _noise.ptr() ? _noise->get_noise_2d(v.x, v.z) : 0.0;
     v.y = _hex_mesh->base().center().y + n;
     _min_y = std::min(_min_y, v.y);
@@ -114,8 +119,10 @@ void HoneycombHoney::calculate_heights() {
 
 void HoneycombHoney::recalculate_vertices_update(float surplus) {
   auto vertices = _hex_mesh->get_vertices();
-  for (auto& v : vertices) {
-    v.y += surplus;
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int i = 0; i < count; ++i) {
+    ptr[i].y += surplus;
   }
   _hex_mesh->set_vertices(vertices);
   _hex_mesh->calculate_normals();

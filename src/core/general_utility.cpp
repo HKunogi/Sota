@@ -47,14 +47,19 @@ Vector3Array FlatMeshProcessor::shift_compress(Vector3Array vertices, float shif
 }
 void FlatMeshProcessor::calculate_initial_heights(Vector3Array& vertices, Ref<FastNoiseLite> noise, float& min_height,
                                                   float& max_height, Vector3 normal) {
-  for (auto& v : vertices) {
-    float n = noise.ptr() ? noise->get_noise_2d(v.x, v.z) : 0.0;
-    v = mesh_height::apply_flat_sample(v, normal, n, min_height, max_height);
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int i = 0; i < count; ++i) {
+    float n = noise.ptr() ? noise->get_noise_2d(ptr[i].x, ptr[i].z) : 0.0;
+    ptr[i] = mesh_height::apply_flat_sample(ptr[i], normal, n, min_height, max_height);
   }
 }
+
 void FlatMeshProcessor::calculate_hill_heights(Vector3Array& vertices, float r, float R, Vector3 center) {
-  for (auto& v : vertices) {
-    v = mesh_height::apply_flat_hill(Vector3(v) - center, r) + center;
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int i = 0; i < count; ++i) {
+    ptr[i] = mesh_height::apply_flat_hill(Vector3(ptr[i]) - center, r) + center;
   }
 }
 
@@ -130,18 +135,22 @@ Vector3Array VolumeMeshProcessor::shift_compress(Vector3Array vertices, float sh
 
 void VolumeMeshProcessor::calculate_initial_heights(Vector3Array& vertices, Ref<FastNoiseLite> noise, float& min_height,
                                                     float& max_height, Vector3 normal) {
-  for (auto& v : vertices) {
-    v = mesh_height::project_volume(v);
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int i = 0; i < count; ++i) {
+    ptr[i] = mesh_height::project_volume(ptr[i]);
   }
-  for (auto& v : vertices) {
-    float n = noise.ptr() ? noise->get_noise_3d(v.x, v.y, v.z) : 0.0;
-    v = mesh_height::apply_volume_sample(v, n, min_height, max_height);
+  for (int i = 0; i < count; ++i) {
+    float n = noise.ptr() ? noise->get_noise_3d(ptr[i].x, ptr[i].y, ptr[i].z) : 0.0;
+    ptr[i] = mesh_height::apply_volume_sample(ptr[i], n, min_height, max_height);
   }
 }
 
 void VolumeMeshProcessor::calculate_hill_heights(Vector3Array& vertices, float r, float R, Vector3 center) {
-  for (auto& v : vertices) {
-    v = mesh_height::apply_volume_hill(v, center, r, R);
+  Vector3* ptr = vertices.ptrw();
+  const int count = vertices.size();
+  for (int i = 0; i < count; ++i) {
+    ptr[i] = mesh_height::apply_volume_hill(ptr[i], center, r, R);
   }
 }
 
